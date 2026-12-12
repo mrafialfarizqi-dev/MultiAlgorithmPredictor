@@ -21,3 +21,25 @@ Aplikasi web berbasis **Streamlit** yang mengimplementasikan 5 algoritma Machine
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Struktur Proyek
+```
+app.py                  Titik masuk aplikasi, hanya mengatur urutan tampilan halaman
+src/
+  config.py             Pengaturan, daftar model (MODEL_REGISTRY), nilai default dan contoh data
+  loaders.py            Memuat CSS, model .pkl, dan dataset
+  sidebar.py            Pilihan algoritma dan dataset
+  header.py             Judul dan ringkasan metrik model
+  inputs.py             Form input fitur, tombol contoh data dan reset
+  visualization.py      Grafik interaktif Plotly
+  reference.py          Referensi dataset dan ringkasan performa model
+  prediction/
+    classification.py   KNN, Gaussian NB, Categorical NB
+    regression.py       Linear Regression
+    clustering.py       K-Means
+assets/                 File CSS
+models/                 Model hasil training (.pkl)
+datasets/               Dataset
+images/                 Gambar evaluasi training
+notebooks/              Notebook pelatihan model
+```
