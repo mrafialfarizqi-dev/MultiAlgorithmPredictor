@@ -1,6 +1,6 @@
-# Aplikasi Prediksi & Clustering Machine Learning (Kelompok 8 - Kelas 3B)
+# Aplikasi Prediksi Machine Learning (Kelompok 8 - Kelas 3B)
 
-Aplikasi web berbasis **Streamlit** yang mengimplementasikan 5 algoritma Machine Learning beserta seluruh dataset praktikum menggunakan parameter performa terbaik.
+Aplikasi web berbasis **Streamlit** yang mengimplementasikan 4 algoritma Machine Learning beserta seluruh dataset praktikum menggunakan parameter performa terbaik.
 
 ## Ringkasan Model, Nilai K, Train-Test Split & Performa Terbaik
 
@@ -14,7 +14,6 @@ Aplikasi web berbasis **Streamlit** yang mengimplementasikan 5 algoritma Machine
 | **Categorical Naive Bayes** | `Iris.csv` (6 Bins) | Tidak ada (Non-K) | `70% Train : 30% Test` (105 : 45) | Akurasi **97.78%** |
 | **Linear Regression** | `DatasetHargaRumah.xlsx` | Tidak ada (Non-K) | `80% Train : 20% Test` (1.200 : 300) | R² = **0.9360** (MAE 71.82 Juta) |
 | **Linear Regression** | `Concrete_Data.xls` | Tidak ada (Non-K) | `80% Train : 20% Test` (804 : 201) | R² = **0.5801** (MAE 8.90 MPa) |
-| **K-Means Clustering** | `IrisCluster.xlsx` | `K = 3` Cluster (Elbow & Silhouette) | `100% Data / Tanpa Split` (150) | Inertia = **6.9981** \| Silhouette = **0.5043** |
 
 ## Cara Menjalankan di Lokal
 ```bash
@@ -36,7 +35,6 @@ src/
   prediction/
     classification.py   KNN, Gaussian NB, Categorical NB
     regression.py       Linear Regression
-    clustering.py       K-Means
 assets/                 File CSS
 models/                 Model hasil training (.pkl)
 datasets/               Dataset

@@ -32,9 +32,8 @@ ALGO_KNN = "1. K-Nearest Neighbors (KNN)"
 ALGO_GNB = "2. Gaussian Naive Bayes"
 ALGO_CNB = "3. Categorical Naive Bayes"
 ALGO_LINREG = "4. Linear Regression"
-ALGO_KMEANS = "5. K-Means Clustering"
 
-ALGORITMA_LIST = [ALGO_KNN, ALGO_GNB, ALGO_CNB, ALGO_LINREG, ALGO_KMEANS]
+ALGORITMA_LIST = [ALGO_KNN, ALGO_GNB, ALGO_CNB, ALGO_LINREG]
 
 DS_BALANCE = "Balance Scale"
 DS_IRIS = "Iris"
@@ -64,10 +63,6 @@ ALGORITMA_INFO = {
     ALGO_LINREG: {
         "tipe_model": "Regression",
         "deskripsi": "Model regresi linear berganda untuk memprediksi nilai numerik kontinu.",
-    },
-    ALGO_KMEANS: {
-        "tipe_model": "Clustering",
-        "deskripsi": "Unsupervised clustering K-Means dengan K=3 optimal berdasarkan Elbow & Silhouette.",
     },
 }
 
@@ -121,21 +116,10 @@ MODEL_REGISTRY = {
         "ds_path": "datasets/Concrete_Data.xls",
         "imgs": [("images/reg_concrete.png", "Actual vs Predicted - Kuat Tekan Beton")],
     },
-    # k-means tidak punya pilihan dataset, jadi kuncinya None
-    (ALGO_KMEANS, None): {
-        "group": "iris",
-        "model_path": "models/kmeans_iris.pkl",
-        "ds_path": "datasets/IrisCluster.xlsx",
-        "imgs": [
-            ("images/elbow_kmeans.png", "Elbow Method (K=3)"),
-            ("images/silhouette_kmeans.png", "Silhouette Analysis (K=2..10)"),
-            ("images/scatter_kmeans.png", "Visualisasi Clustering K-Means"),
-        ],
-    },
 }
 
 
-def get_active_config(algoritma: str, dataset: str | None) -> dict:
+def get_active_config(algoritma: str, dataset: str) -> dict:
     cfg = {"algoritma": algoritma, "dataset": dataset}
     cfg.update(ALGORITMA_INFO[algoritma])
     cfg.update(MODEL_REGISTRY[(algoritma, dataset)])
@@ -152,5 +136,4 @@ RINGKASAN_MODEL = [
     {"Algoritma": "Categorical NB", "Dataset": "Iris", "Parameter": "6 Bins", "Split": "70% : 30%", "Performa": "Akurasi 97.78%"},
     {"Algoritma": "Linear Regression", "Dataset": "Harga Rumah", "Parameter": "Non-K", "Split": "80% : 20%", "Performa": "R² 0.9360 (MAE 71.82 Juta)"},
     {"Algoritma": "Linear Regression", "Dataset": "Concrete Data", "Parameter": "Non-K", "Split": "80% : 20%", "Performa": "R² 0.5801 (MAE 8.90 MPa)"},
-    {"Algoritma": "K-Means", "Dataset": "Iris Cluster", "Parameter": "K = 3", "Split": "100% Data", "Performa": "Silhouette 0.5043"},
 ]

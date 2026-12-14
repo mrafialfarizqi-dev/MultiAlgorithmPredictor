@@ -3,7 +3,6 @@
 import streamlit as st
 
 from src.prediction.classification import render_classification
-from src.prediction.clustering import render_clustering
 from src.prediction.common import render_engine_footer
 from src.prediction.regression import render_regression
 
@@ -11,7 +10,6 @@ from src.prediction.regression import render_regression
 RENDERERS = {
     "Classification": render_classification,
     "Regression": render_regression,
-    "Clustering": render_clustering,
 }
 
 

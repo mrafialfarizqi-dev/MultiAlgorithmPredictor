@@ -83,6 +83,5 @@ def render_input_card(cfg: dict) -> list:
             st.button("Reset Inputs", use_container_width=True, on_click=apply_preset, args=(group, DEFAULTS[group]))
 
         fitur = render_inputs(group, use_selectbox=(cfg["algoritma"] == ALGO_CNB and group == "balance"))
-        btn_label = "Assign Cluster" if cfg["tipe_model"] == "Clustering" else "Run Prediction"
-        st.button(btn_label, type="primary")
+        st.button("Run Prediction", type="primary")
     return fitur

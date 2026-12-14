@@ -12,10 +12,7 @@ def render_sidebar() -> dict:
 
     algoritma = st.sidebar.radio("SELECT ALGORITHM", ALGORITMA_LIST)
 
-    # dataset hanya dipilih kalau algoritmanya punya lebih dari satu dataset
-    dataset_pilihan = None
-    if algoritma in DATASET_OPTIONS:
-        dataset_pilihan = st.sidebar.selectbox("Pilih Dataset:", DATASET_OPTIONS[algoritma])
+    dataset_pilihan = st.sidebar.selectbox("Pilih Dataset:", DATASET_OPTIONS[algoritma])
 
     cfg = get_active_config(algoritma, dataset_pilihan)
 

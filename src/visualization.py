@@ -10,8 +10,8 @@ from src.config import PALETTE
 
 
 def render_visualization(group: str, df: pd.DataFrame, fitur: list, data_model: dict, pred_val=None):
-    # iris untuk klasifikasi, titik diwarnai per spesies
-    if group == "iris" and "Species" in df.columns:
+    # iris, titik diwarnai per spesies
+    if group == "iris":
         fig = px.scatter(
             df,
             x="PetalLengthCm",
@@ -23,26 +23,6 @@ def render_visualization(group: str, df: pd.DataFrame, fitur: list, data_model: 
         fig.add_trace(go.Scatter(
             x=[fitur[2]], y=[fitur[3]], mode="markers", name="Input Anda",
             marker=dict(color="#E11D48", size=15, symbol="star", line=dict(width=1.5, color="#0F172A")),
-        ))
-    # iris untuk k-means, label cluster dihitung dari model
-    elif group == "iris":
-        cols = ["SepalLengthCm", "SepalWidthCm", "PetalLengthCm", "PetalWidthCm"]
-        labels = data_model["model"].predict(data_model["scaler"].transform(df[cols].values))
-        plot_df = df.copy()
-        plot_df["Cluster"] = [data_model["cluster_names"][int(c)] for c in labels]
-        fig = px.scatter(
-            plot_df, x="PetalLengthCm", y="PetalWidthCm", color="Cluster",
-            color_discrete_sequence=PALETTE,
-            labels={"PetalLengthCm": "Petal Length (cm)", "PetalWidthCm": "Petal Width (cm)"},
-        )
-        centroids = data_model["scaler"].inverse_transform(data_model["model"].cluster_centers_)
-        fig.add_trace(go.Scatter(
-            x=centroids[:, 2], y=centroids[:, 3], mode="markers", name="Centroid",
-            marker=dict(color="#0F172A", size=12, symbol="x"),
-        ))
-        fig.add_trace(go.Scatter(
-            x=[fitur[2]], y=[fitur[3]], mode="markers", name="Input Anda",
-            marker=dict(color="#E11D48", size=16, symbol="star", line=dict(width=1.5, color="#0F172A")),
         ))
     # harga rumah, bintang adalah hasil prediksi
     elif group == "rumah":
