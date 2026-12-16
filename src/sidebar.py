@@ -2,30 +2,16 @@
 
 import streamlit as st
 
-from src.config import ALGORITMA_LIST, DATASET_OPTIONS, get_active_config
+from src.config import ALGORITMA, get_config
 
 
 def render_sidebar() -> dict:
     st.sidebar.markdown("### ML Model Studio")
     st.sidebar.caption("Multi-Algorithm Predictor | Kelompok 8 (3B)")
-    st.sidebar.divider()
 
-    algoritma = st.sidebar.radio("SELECT ALGORITHM", ALGORITMA_LIST)
+    algoritma = st.sidebar.radio("Pilih Algoritma:", list(ALGORITMA))
+    dataset = st.sidebar.selectbox("Pilih Dataset:", ALGORITMA[algoritma]["dataset"])
 
-    dataset_pilihan = st.sidebar.selectbox("Pilih Dataset:", DATASET_OPTIONS[algoritma])
-
-    cfg = get_active_config(algoritma, dataset_pilihan)
-
-    st.sidebar.markdown(
-        f"""
-    <div class="status-card">
-        <div style="margin-bottom:8px;">
-            <span class="badge-type">{cfg['tipe_model']}</span>
-            <span class="badge-ready">Ready</span>
-        </div>
-        <div style="font-size:12px;color:#475569;line-height:1.45;">{cfg['deskripsi']}</div>
-    </div>
-    """,
-        unsafe_allow_html=True,
-    )
+    cfg = get_config(algoritma, dataset)
+    st.sidebar.info(f"{cfg['tipe_model']}: {cfg['deskripsi']}")
     return cfg

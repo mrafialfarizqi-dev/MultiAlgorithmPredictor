@@ -25,18 +25,16 @@ streamlit run app.py
 ```
 app.py                  Titik masuk aplikasi, hanya mengatur urutan tampilan halaman
 src/
-  config.py             Pengaturan, daftar model (MODEL_REGISTRY), nilai default dan contoh data
-  loaders.py            Memuat CSS, model .pkl, dan dataset
+  config.py             Daftar algoritma dan dataset, serta penyusun nama file model
+  loaders.py            Memuat model .joblib dan dataset
   sidebar.py            Pilihan algoritma dan dataset
-  header.py             Judul dan ringkasan metrik model
-  inputs.py             Form input fitur, tombol contoh data dan reset
+  header.py             Judul dan tiga angka performa model
+  inputs.py             Form input fitur
+  classification.py     Prediksi KNN, Gaussian NB, Categorical NB
+  regression.py         Prediksi Linear Regression
   visualization.py      Grafik interaktif Plotly
-  reference.py          Referensi dataset dan ringkasan performa model
-  prediction/
-    classification.py   KNN, Gaussian NB, Categorical NB
-    regression.py       Linear Regression
-assets/                 File CSS
-models/                 Model hasil training (.pkl)
+  reference.py          Dataset, gambar evaluasi, dan ringkasan performa model
+models/                 Model hasil training (.joblib)
 datasets/               Dataset
 images/                 Gambar evaluasi training
 notebooks/              Notebook pelatihan model

@@ -1,31 +1,28 @@
-# Menampilkan judul halaman dan metrik performa model.
+# Menampilkan judul halaman dan tiga angka performa model.
 
 import streamlit as st
 
 
 def render_header(cfg: dict, data_model: dict):
-    algoritma, dataset = cfg["algoritma"], cfg["dataset"]
-    tipe_model, group = cfg["tipe_model"], cfg["group"]
+    st.header(f"{cfg['algoritma']} - {cfg['dataset']}")
+    st.caption(cfg["deskripsi"])
 
-    judul_tampil = f"{algoritma.split('. ', 1)[1]} - {dataset}"
+    split = f"{data_model['train_ratio']}% : {data_model['test_ratio']}%"
+    kolom1, kolom2, kolom3 = st.columns(3)
 
-    h_left, h_right = st.columns([6, 4])
-    with h_left:
-        st.markdown(f"## {judul_tampil}")
-        st.caption(cfg["deskripsi"])
-
-    with h_right:
-        # metrik yang tampil berbeda untuk tiap jenis model
-        if tipe_model == "Classification":
-            acc = data_model.get("akurasi_terbaik", data_model.get("akurasi", 0)) * 100
-            k_txt = f"K = {data_model['k_terbaik']}" if "k_terbaik" in data_model else ("6 Bins" if "discretizer" in data_model else "Non-K")
-            split_txt = f"{data_model['train_ratio']}% : {data_model['test_ratio']}%"
-            pills = [f"Akurasi: {acc:.2f}%", k_txt, f"Split: {split_txt}"]
+    if cfg["tipe_model"] == "Classification":
+        akurasi = data_model.get("akurasi_terbaik", data_model["akurasi"]) * 100
+        if "k_terbaik" in data_model:
+            parameter = f"K = {data_model['k_terbaik']}"
+        elif "discretizer" in data_model:
+            parameter = f"{data_model['discretizer'].n_bins} Bins"
         else:
-            satuan = "Juta" if group == "rumah" else "MPa"
-            pills = [f"R²: {data_model['r2']:.4f}", f"MAE: {data_model['mae']:.2f} {satuan}", f"Split: {data_model['train_ratio']}% : {data_model['test_ratio']}%"]
+            parameter = "Non-K"
+        kolom1.metric("Akurasi", f"{akurasi:.2f}%")
+        kolom2.metric("Parameter", parameter)
+    else:
+        satuan = "Juta" if cfg["kode_dataset"] == "rumah" else "MPa"
+        kolom1.metric("R²", f"{data_model['r2']:.4f}")
+        kolom2.metric("MAE", f"{data_model['mae']:.2f} {satuan}")
 
-        st.markdown(
-            "<div style='text-align:right;padding-top:10px;'>" + "".join(f"<span class='metric-pill'>{p}</span>" for p in pills) + "</div>",
-            unsafe_allow_html=True,
-        )
+    kolom3.metric("Split Train : Test", split)

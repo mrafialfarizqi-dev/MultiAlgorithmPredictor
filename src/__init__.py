@@ -1,1 +1,1 @@
-# Menandai folder src sebagai paket Python.
+# Menandai folder src sebagai package Python.

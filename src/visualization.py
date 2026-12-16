@@ -1,66 +1,49 @@
-# Membuat grafik Plotly untuk membandingkan input dengan data.
+# Membuat grafik interaktif Plotly yang menandai posisi input pengguna.
 
-import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.config import PALETTE
 
+def render_visualization(cfg: dict, df: pd.DataFrame, fitur: list, hasil_angka):
+    kode = cfg["kode_dataset"]
 
-def render_visualization(group: str, df: pd.DataFrame, fitur: list, data_model: dict, pred_val=None):
-    # iris, titik diwarnai per spesies
-    if group == "iris":
+    if kode == "iris":
+        # titik data diwarnai per spesies, bintang adalah input pengguna
         fig = px.scatter(
-            df,
-            x="PetalLengthCm",
-            y="PetalWidthCm",
-            color="Species",
-            color_discrete_sequence=PALETTE,
+            df, x="PetalLengthCm", y="PetalWidthCm", color="Species",
             labels={"PetalLengthCm": "Petal Length (cm)", "PetalWidthCm": "Petal Width (cm)"},
         )
         fig.add_trace(go.Scatter(
             x=[fitur[2]], y=[fitur[3]], mode="markers", name="Input Anda",
-            marker=dict(color="#E11D48", size=15, symbol="star", line=dict(width=1.5, color="#0F172A")),
+            marker=dict(color="red", size=15, symbol="star"),
         ))
-    # harga rumah, bintang adalah hasil prediksi
-    elif group == "rumah":
+    elif kode == "rumah":
+        # bintang adalah hasil prediksi harga
         fig = px.scatter(
             df, x="luas_m2", y="harga_juta", opacity=0.5,
-            color_discrete_sequence=["#4F46E5"],
             labels={"luas_m2": "Luas Bangunan (m²)", "harga_juta": "Harga (Juta Rp)"},
         )
         fig.add_trace(go.Scatter(
-            x=[fitur[0]], y=[pred_val], mode="markers", name="Prediksi Anda",
-            marker=dict(color="#E11D48", size=15, symbol="star", line=dict(width=1.5, color="#0F172A")),
+            x=[fitur[0]], y=[hasil_angka], mode="markers", name="Prediksi Anda",
+            marker=dict(color="red", size=15, symbol="star"),
         ))
-    # balance scale dan concrete, input dibandingkan dengan rata-rata dataset
     else:
-        num_cols = [c for c in df.select_dtypes(include="number").columns if c.lower() != "id"][:len(fitur)]
-        means = df[num_cols].mean().values
-        comp_df = pd.DataFrame({
-            "Fitur": [c.split("(")[0].strip()[:18] for c in num_cols] * 2,
-            "Nilai": list(fitur) + list(np.round(means, 2)),
+        # balance scale dan concrete: input dibandingkan dengan rata-rata dataset
+        kolom = df.select_dtypes(include="number").columns[:len(fitur)]
+        rata_rata = df[kolom].mean().round(2)
+        nama = [k.split("(")[0].strip() for k in kolom]
+        data = pd.DataFrame({
+            "Fitur": nama * 2,
+            "Nilai": list(fitur) + list(rata_rata),
             "Kategori": ["Input Anda"] * len(fitur) + ["Rata-rata Dataset"] * len(fitur),
         })
-        fig = px.bar(
-            comp_df, x="Fitur", y="Nilai", color="Kategori", barmode="group",
-            color_discrete_sequence=["#4F46E5", "#CBD5E1"],
-        )
+        fig = px.bar(data, x="Fitur", y="Nilai", color="Kategori", barmode="group")
 
     fig.update_layout(
-        margin=dict(l=10, r=10, t=25, b=10),
         height=340,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="#F8FAFC",
+        margin=dict(l=10, r=10, t=25, b=10),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
     st.plotly_chart(fig, use_container_width=True)
-
-
-def render_visualization_card(cfg: dict, df: pd.DataFrame, fitur: list, data_model: dict, pred_numeric=None):
-    with st.container(border=True):
-        st.markdown("#### Model Visualization")
-        st.caption("Visualisasi sebaran data dengan posisi input Anda yang ditandai secara interaktif.")
-        render_visualization(cfg["group"], df, fitur, data_model, pred_val=pred_numeric)
