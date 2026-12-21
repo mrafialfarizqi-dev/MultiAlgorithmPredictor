@@ -30,6 +30,18 @@ ALGORITMA = {
         "deskripsi": "Regresi linear berganda untuk memprediksi nilai angka.",
         "dataset": ["Harga Rumah", "Concrete Data (Kuat Tekan Beton)"],
     },
+    "AdaBoost": {
+        "kode": "adaboost",
+        "tipe_model": "Classification",
+        "deskripsi": "Gabungan banyak pohon sederhana (stump) yang saling memperbaiki kesalahan.",
+        "dataset": ["Banknote Authentication"],
+    },
+    "DBSCAN": {
+        "kode": "dbscan",
+        "tipe_model": "Clustering",
+        "deskripsi": "Pengelompokan berdasarkan kepadatan data, titik yang terpencil menjadi noise.",
+        "dataset": ["Wholesale Customers"],
+    },
 }
 
 DATASET = {
@@ -37,6 +49,8 @@ DATASET = {
     "Iris": {"kode": "iris", "path": "datasets/Iris.csv"},
     "Harga Rumah": {"kode": "rumah", "path": "datasets/DatasetHargaRumah.xlsx"},
     "Concrete Data (Kuat Tekan Beton)": {"kode": "concrete", "path": "datasets/Concrete_Data.xls"},
+    "Banknote Authentication": {"kode": "banknote", "path": "datasets/data_banknote_authentication.csv"},
+    "Wholesale Customers": {"kode": "wholesale", "path": "datasets/wholesale_customers.csv"},
 }
 
 BALANCE_LABEL = {
@@ -44,6 +58,8 @@ BALANCE_LABEL = {
     "R": "R - Right (Condong Kanan)",
     "B": "B - Balance (Seimbang)",
 }
+
+BANKNOTE_LABEL = {0: "0 - Asli (Genuine)", 1: "1 - Palsu (Forged)"}
 
 
 def get_config(algoritma: str, dataset: str) -> dict:

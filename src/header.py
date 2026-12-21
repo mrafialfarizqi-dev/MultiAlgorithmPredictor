@@ -7,6 +7,10 @@ def render_header(cfg: dict, data_model: dict):
     st.header(f"{cfg['algoritma']} - {cfg['dataset']}")
     st.caption(cfg["deskripsi"])
 
+    # halaman clustering menampilkan angkanya sendiri
+    if cfg["tipe_model"] == "Clustering":
+        return
+
     split = f"{data_model['train_ratio']}% : {data_model['test_ratio']}%"
     kolom1, kolom2, kolom3 = st.columns(3)
 
@@ -16,6 +20,8 @@ def render_header(cfg: dict, data_model: dict):
             parameter = f"K = {data_model['k_terbaik']}"
         elif "discretizer" in data_model:
             parameter = f"{data_model['discretizer'].n_bins} Bins"
+        elif hasattr(data_model["model"], "n_estimators"):
+            parameter = f"{data_model['model'].n_estimators} Estimator"
         else:
             parameter = "Non-K"
         kolom1.metric("Akurasi", f"{akurasi:.2f}%")

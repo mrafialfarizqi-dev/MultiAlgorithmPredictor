@@ -37,6 +37,15 @@ def render_inputs(cfg: dict) -> list:
                 pw = st.number_input("Petal Width (cm)", 0.0, 10.0, 0.2, step=0.1)
             return [sl, sw, pl, pw]
 
+        if kode == "banknote":
+            with col1:
+                var = st.number_input("Variance", -20.0, 20.0, 3.6216, step=0.1, format="%.4f")
+                skew = st.number_input("Skewness", -20.0, 20.0, 8.6661, step=0.1, format="%.4f")
+            with col2:
+                curt = st.number_input("Curtosis", -20.0, 30.0, -2.8073, step=0.1, format="%.4f")
+                ent = st.number_input("Entropy", -20.0, 20.0, -0.44699, step=0.1, format="%.4f")
+            return [var, skew, curt, ent]
+
         if kode == "rumah":
             with col1:
                 luas = st.number_input("Luas Bangunan (m²)", 20, 1000, 120)

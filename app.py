@@ -3,6 +3,7 @@
 import streamlit as st
 
 from src.classification import render_classification
+from src.clustering import render_clustering
 from src.header import render_header
 from src.inputs import render_inputs
 from src.loaders import load_dataset, load_model
@@ -20,24 +21,28 @@ data_model = load_model(cfg["model_path"])
 df = load_dataset(cfg["ds_path"])
 
 render_header(cfg, data_model)
-fitur = render_inputs(cfg)
 
-col_out, col_viz = st.columns([5, 7])
+if cfg["tipe_model"] == "Clustering":
+    render_clustering(data_model, df)
+else:
+    fitur = render_inputs(cfg)
 
-with col_out:
-    with st.container(border=True):
-        st.markdown("#### Prediction Output")
-        if cfg["tipe_model"] == "Classification":
-            render_classification(cfg, data_model, fitur)
-            hasil_angka = None
-        else:
-            hasil_angka = render_regression(cfg, data_model, fitur)
+    col_out, col_viz = st.columns([5, 7])
 
-with col_viz:
-    with st.container(border=True):
-        st.markdown("#### Model Visualization")
-        st.caption("Posisi input Anda ditandai pada grafik interaktif.")
-        render_visualization(cfg, df, fitur, hasil_angka)
+    with col_out:
+        with st.container(border=True):
+            st.markdown("#### Prediction Output")
+            if cfg["tipe_model"] == "Classification":
+                render_classification(cfg, data_model, fitur)
+                hasil_angka = None
+            else:
+                hasil_angka = render_regression(cfg, data_model, fitur)
+
+    with col_viz:
+        with st.container(border=True):
+            st.markdown("#### Model Visualization")
+            st.caption("Posisi input Anda ditandai pada grafik interaktif.")
+            render_visualization(cfg, df, fitur, hasil_angka)
 
 render_dataset_reference(cfg, df, data_model)
 render_model_summary()

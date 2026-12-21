@@ -1,8 +1,9 @@
-# Prediksi untuk model klasifikasi (KNN, Gaussian NB, Categorical NB).
+# Prediksi untuk model klasifikasi (KNN, Gaussian NB, Categorical NB, AdaBoost).
 
+import pandas as pd
 import streamlit as st
 
-from src.config import BALANCE_LABEL
+from src.config import BALANCE_LABEL, BANKNOTE_LABEL
 
 
 def render_classification(cfg: dict, data_model: dict, fitur: list):
@@ -13,11 +14,14 @@ def render_classification(cfg: dict, data_model: dict, fitur: list):
         x_input = data_model["scaler"].transform([fitur])
     elif "discretizer" in data_model:
         x_input = data_model["discretizer"].transform([fitur]).astype(int)
+    elif "features" in data_model:
+        # AdaBoost dilatih dari DataFrame, jadi input dibuat dengan nama kolom yang sama
+        x_input = pd.DataFrame([fitur], columns=data_model["features"])
     else:
         x_input = [fitur]
 
     hasil = model.predict(x_input)[0]
-    label = BALANCE_LABEL if cfg["kode_dataset"] == "balance" else {}
+    label = {"balance": BALANCE_LABEL, "banknote": BANKNOTE_LABEL}.get(cfg["kode_dataset"], {})
 
     st.metric("Predicted Class", label.get(hasil, str(hasil)))
 

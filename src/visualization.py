@@ -19,6 +19,18 @@ def render_visualization(cfg: dict, df: pd.DataFrame, fitur: list, hasil_angka):
             x=[fitur[2]], y=[fitur[3]], mode="markers", name="Input Anda",
             marker=dict(color="red", size=15, symbol="star"),
         ))
+    elif kode == "banknote":
+        # titik data diwarnai per kelas, bintang adalah input pengguna
+        data = df.assign(Kelas=df["class"].astype(str))
+        fig = px.scatter(
+            data, x="variance", y="skewness", color="Kelas", opacity=0.6,
+            color_discrete_map={"0": "#636EFA", "1": "#00CC96"},
+            category_orders={"Kelas": ["0", "1"]},
+        )
+        fig.add_trace(go.Scatter(
+            x=[fitur[0]], y=[fitur[1]], mode="markers", name="Input Anda",
+            marker=dict(color="red", size=15, symbol="star"),
+        ))
     elif kode == "rumah":
         # bintang adalah hasil prediksi harga
         fig = px.scatter(
