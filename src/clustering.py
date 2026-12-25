@@ -31,12 +31,19 @@ def render_clustering(data_model: dict, df: pd.DataFrame):
         )
 
     if file is not None:
-        df = pd.read_csv(file)
+        try:
+            df = pd.read_csv(file)
+        except pd.errors.EmptyDataError:
+            st.error("File CSV kosong.")
+            return
         kurang = [k for k in fitur if k not in df.columns]
         if kurang:
             st.error(f"Kolom berikut tidak ditemukan: {', '.join(kurang)}")
             return
         df = df.dropna(subset=fitur).reset_index(drop=True)
+        if len(df) < 2:
+            st.error("Minimal harus ada dua baris data.")
+            return
         if df[fitur].select_dtypes(include="number").shape[1] != len(fitur):
             st.error("Enam kolom belanja harus berisi angka.")
             return
